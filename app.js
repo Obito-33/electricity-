@@ -26,7 +26,8 @@ Object.assign(library,{
 'Outdoor & recreation':['Electric grill','Electric barbecue','Outdoor projector','Pool pump','Pool filter','Pool heater','Hot tub heater','Garden irrigation controller','Lawn mower','Leaf blower','Grass trimmer','Electric chainsaw','Outdoor string lights','Solar inverter standby'].map(name=>({name,w:/heater/i.test(name)?2000:/mower|chainsaw|blower/i.test(name)?1200:300,h:1})),
 'Renewable energy & backup':['Solar inverter','Home battery inverter','Battery charging system','Portable power station','Diesel generator control','UPS — home','Inverter fan','EV wall charger','Electric scooter charger'].map(name=>({name,w:/EV wall/i.test(name)?7000:/Solar|inverter/i.test(name)?50:500,h:2}))
 });
-\nlet appliances=[];try{const saved=JSON.parse(localStorage.getItem('ww_appliances')||'[]');appliances=Array.isArray(saved)?saved.filter(x=>x&&typeof x==='object'&&x.name):[]}catch{localStorage.removeItem('ww_appliances')}let activeCategory='All appliances',editingId=null;
+
+let appliances=[];try{const saved=JSON.parse(localStorage.getItem('ww_appliances')||'[]');appliances=Array.isArray(saved)?saved.filter(x=>x&&typeof x==='object'&&x.name):[]}catch{localStorage.removeItem('ww_appliances')}let activeCategory='All appliances',editingId=null;
 const cats=['All appliances',...Object.keys(library)];
 function save(){localStorage.setItem('ww_appliances',JSON.stringify(appliances));render()}
 function renderCategories(){ $('#categories').innerHTML=cats.map(c=>'<button class="category-btn '+(c===activeCategory?'active':'')+'" data-cat="'+c+'">'+c+'</button>').join('');document.querySelectorAll('[data-cat]').forEach(b=>b.onclick=()=>{activeCategory=b.dataset.cat;renderCategories();renderCatalog()})}
